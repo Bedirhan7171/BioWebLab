@@ -496,7 +496,7 @@
               <div class="stage-kicker">Aşama 8</div>
               <h3>Hedefi Kilitle ve Kes</h3>
               <p class="stage-desc">
-                Cas9 enzimi gRNA sayesinde DNA'ya bağlandı. Ancak rastgele kesmez! Biyolojik olarak kesim noktası, PAM (Sarı kutu) bölgesinin başlangıcından tam 3 nükleotid gerisidir.
+                Cas9 enzimi gRNA sayesinde DNA'ya bağlandı. Ancak rastgele kesmez! Cas9 enzimi, gRNA aracılığıyla hedef DNA bölgesine yönlendirilir. Uygun PAM dizisinin tanınmasının ardından DNA'nın iki zincirinde, PAM bölgesinin yaklaşık 3 nükleotit öncesinde kesim gerçekleşir.
               </p>
             </div>
             <div class="badge">Simülasyon</div>
@@ -517,7 +517,7 @@
             
             <input type="range" id="cutSlider" min="0" max="15" value="0" style="width:100%; margin: 15px 0; cursor: pointer;">
             
-            <button class="primary-btn" id="cutDnaBtn" disabled>Tam Buradan Kes</button>
+            <button class="primary-btn" id="cutDnaBtn" disabled>Buradan Kes</button>
           </div>
 
           <div class="feedback" id="cutFeedback">Önce Cas9-gRNA kompleksini hedefe gönder.</div>
