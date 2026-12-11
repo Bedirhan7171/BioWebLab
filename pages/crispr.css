@@ -1803,9 +1803,6 @@ html[data-theme="light"] .crispr-main .hero {
   stroke-width: 2px;
   stroke-linejoin: round;
 }
-:root[data-theme="light"] #cutDna #s8-target-line {
-  stroke: #0969da !important;
-}
 :root[data-theme="light"] #cutDna #s8-laser {
   filter: drop-shadow(0 0 5px rgba(207,34,46,.45));
 }
@@ -1841,4 +1838,44 @@ html[data-theme="light"] .crispr-main .hero {
   :root[data-theme="light"] .interactive-dna-container .dna-rung-3d {
     animation-duration: 24s;
   }
+}
+
+
+/* Açık temada kart ve seçenek açıklamalarının genel metin kontrastı */
+:root[data-theme="light"] .info-card p,
+:root[data-theme="light"] .choice-card p,
+:root[data-theme="light"] .term-card p,
+:root[data-theme="light"] .repair-card p,
+:root[data-theme="light"] .report-row span:first-child,
+:root[data-theme="light"] .tool-btn span,
+:root[data-theme="light"] .option-btn span,
+:root[data-theme="light"] .pam-btn span,
+:root[data-theme="light"] .sequence-label {
+  color: #40566b !important;
+}
+:root[data-theme="light"] .info-card h4,
+:root[data-theme="light"] .choice-card h4,
+:root[data-theme="light"] .term-card h4,
+:root[data-theme="light"] .repair-card h4,
+:root[data-theme="light"] .report-row span:last-child {
+  color: #173b56;
+}
+:root[data-theme="light"] .term-card {
+  border-color: #c4d9e8;
+  background: linear-gradient(145deg, #f4faff, #edf3fc);
+}
+:root[data-theme="light"] .feedback.success {
+  background: #e8f7ed;
+  border-color: #8bc99c;
+  color: #176334 !important;
+}
+:root[data-theme="light"] .feedback.error {
+  background: #fff0f0;
+  border-color: #e5a0a5;
+  color: #a51d2d !important;
+}
+:root[data-theme="light"] .feedback.warn {
+  background: #fff8e6;
+  border-color: #e4c47b;
+  color: #76520b !important;
 }
