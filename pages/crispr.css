@@ -1674,3 +1674,171 @@ html[data-theme="light"] .crispr-main .hero h2 {
 html[data-theme="light"] .crispr-main .hero {
   background:linear-gradient(135deg,#edf6fc 0%,#e5eff9 58%,#f0edfb 100%) !important;
 }
+
+
+/* =========================================================
+   CRISPR · Açık tema erişilebilirlik ve simülasyon düzeltmeleri
+   Yalnızca data-theme="light" altında çalışır.
+   Koyu tema kurallarına ve mevcut simülasyon mantığına dokunmaz.
+   ========================================================= */
+
+/* Aşama 3 — A/T/G/C bazlarının beyaz zeminde net sınırları */
+:root[data-theme="light"] .dna-strip .base {
+  border-width: 2px !important;
+  border-style: solid !important;
+  box-shadow: 0 1px 3px rgba(23, 59, 86, .10), inset 0 0 0 1px rgba(255,255,255,.55) !important;
+  font-weight: 900;
+}
+:root[data-theme="light"] .dna-strip .base.a {
+  color: #075985 !important;
+  background: #dff5ff !important;
+  border-color: #38a9d6 !important;
+}
+:root[data-theme="light"] .dna-strip .base.t {
+  color: #854d0e !important;
+  background: #fff3cf !important;
+  border-color: #d69a22 !important;
+}
+:root[data-theme="light"] .dna-strip .base.g {
+  color: #6b35ad !important;
+  background: #f0e7ff !important;
+  border-color: #9460d5 !important;
+}
+:root[data-theme="light"] .dna-strip .base.c {
+  color: #166534 !important;
+  background: #e2f8e9 !important;
+  border-color: #39a85b !important;
+}
+:root[data-theme="light"] .dna-strip .base.clickable-base {
+  cursor: pointer;
+}
+:root[data-theme="light"] .dna-strip .base.clickable-base:focus-visible {
+  outline: 3px solid #0969da;
+  outline-offset: 3px;
+}
+:root[data-theme="light"] .dna-strip .base.clickable-base.selected {
+  border-color: #1a7f37 !important;
+  background: #c9f2d5 !important;
+  color: #14532d !important;
+  box-shadow: 0 0 0 3px rgba(26,127,55,.16) !important;
+}
+
+/* Aşama 5 — seçili araç, seçili olmadığı durumdan açıkça ayrılır */
+:root[data-theme="light"] .tool-grid .tool-btn {
+  position: relative;
+  min-height: 88px;
+  border: 1.5px solid #b8cbd9 !important;
+  border-radius: 16px;
+  background: #fff !important;
+  color: #24445d !important;
+  box-shadow: 0 2px 7px rgba(31,65,95,.05);
+}
+:root[data-theme="light"] .tool-grid .tool-btn.selected {
+  border: 2px solid #0969da !important;
+  background: #e5f2ff !important;
+  color: #073b70 !important;
+  box-shadow: 0 0 0 3px rgba(9,105,218,.16), 0 7px 18px rgba(9,105,218,.12) !important;
+}
+:root[data-theme="light"] .tool-grid .tool-btn.selected::after {
+  content: "✓ SEÇİLDİ";
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  padding: 4px 8px;
+  border: 1px solid #8bc5f5;
+  border-radius: 999px;
+  background: #d1eaff;
+  color: #07549a;
+  font-size: .7rem;
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+:root[data-theme="light"] .tool-grid .tool-btn.selected span {
+  color: #315a7a !important;
+}
+:root[data-theme="light"] .tool-grid .tool-btn:focus-visible {
+  outline: 3px solid #0969da;
+  outline-offset: 3px;
+}
+
+/* Aşama 8 — SVG DNA sahnesi açık zeminde kontrastlı, dengeli ve duyarlı */
+:root[data-theme="light"] .s8-scene {
+  min-height: 0;
+  padding: clamp(10px, 2vw, 22px);
+  border: 1.5px solid #b8d0e2;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(9,105,218,.09), transparent 68%),
+    linear-gradient(145deg, #f8fcff, #eaf3fa) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 8px 22px rgba(31,65,95,.07);
+}
+:root[data-theme="light"] .crispr-svg-container {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  min-height: 260px;
+  aspect-ratio: 900 / 400;
+  margin-inline: auto;
+}
+:root[data-theme="light"] .crispr-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+:root[data-theme="light"] #cutDna .crispr-svg [stroke="rgba(255,255,255,0.15)"] {
+  stroke: #9aafbf !important;
+  stroke-width: 3 !important;
+}
+:root[data-theme="light"] #cutDna .crispr-svg [fill="rgba(255,255,255,0.8)"] {
+  fill: #24445d !important;
+}
+:root[data-theme="light"] #cutDna #s8-cas9 text {
+  fill: #684b12 !important;
+}
+:root[data-theme="light"] #cutDna #s8-cas9 path {
+  stroke: rgba(154,103,0,.55) !important;
+}
+:root[data-theme="light"] #cutDna #s8-grna text {
+  paint-order: stroke;
+  stroke: rgba(255,255,255,.72);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+:root[data-theme="light"] #cutDna #s8-target-line {
+  stroke: #0969da !important;
+}
+:root[data-theme="light"] #cutDna #s8-laser {
+  filter: drop-shadow(0 0 5px rgba(207,34,46,.45));
+}
+
+/* Girişteki dönen DNA — açık temada beyaz omurga noktaları kaybolmasın */
+:root[data-theme="light"] .interactive-dna-container {
+  min-height: 250px;
+  border: 1px solid #cbddea;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #f7fbff, #eaf3fa) !important;
+}
+:root[data-theme="light"] .interactive-dna-container .backbone-dot {
+  background: #426b88;
+  border: 1px solid #fff;
+  box-shadow: 0 0 10px rgba(66,107,136,.28);
+}
+:root[data-theme="light"] .interactive-dna-container .base-half {
+  border: 1px solid rgba(23,59,86,.28);
+  box-shadow: 0 0 7px rgba(9,105,218,.16);
+}
+
+@media (max-width: 760px) {
+  :root[data-theme="light"] .s8-scene {
+    min-height: 0;
+    padding: 6px;
+    border-radius: 16px;
+  }
+  :root[data-theme="light"] .crispr-svg-container {
+    min-height: 190px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="light"] .interactive-dna-container .dna-rung-3d {
+    animation-duration: 24s;
+  }
+}
